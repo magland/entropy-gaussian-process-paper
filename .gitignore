@@ -39,3 +39,6 @@ paper/figures/*.pdf
 
 # Personal working notes on the paper, kept locally
 notes.txt
+
+# Electrophysiology data streamed from DANDI by experiments/ephys/fetch.py
+experiments/ephys/data/

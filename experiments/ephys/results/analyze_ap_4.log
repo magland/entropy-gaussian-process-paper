@@ -1,0 +1,4 @@
+ch 132: sd 5.26  spikes/s 2.7  band<v 0.00  gauss 4.034  win 4.042+/-0.034 [3.974,4.115]  gpred 4.088 (spike 4.58 on 0.64%, rest 4.085)  best lpc(32)+ans 4.141  flac 4.318
+ch 144: sd 5.15  spikes/s 1.9  band<v 0.00  gauss 4.040  win 4.047+/-0.020 [3.975,4.094]  gpred 4.072 (spike 4.99 on 0.45%, rest 4.068)  best lpc(32)+ans 4.148  flac 4.323
+ch 156: sd 6.00  spikes/s 0.2  band<v 0.00  gauss 4.363  win 4.366+/-0.013 [4.333,4.394]  gpred 4.384 (spike 5.01 on 0.02%, rest 4.384)  best lpc(32)+ans 4.462  flac 4.675
+ch 188: sd 3.83  spikes/s 7.8  band<v 0.00  gauss 3.783  win 3.776+/-0.008 [3.755,3.798]  gpred 3.784 (spike 4.00 on 1.66%, rest 3.780)  best lpc(32)+ans 3.874  flac 4.037

@@ -1,0 +1,30 @@
+N=   1000  N=  1000 L= 33 n= 10000 R= 16      1.08 s  1.48e+08 particle-steps/s
+N=   2000  N=  2000 L= 33 n= 10000 R= 16      1.68 s  1.91e+08 particle-steps/s
+N=   4000  N=  4000 L= 33 n= 10000 R= 16      2.72 s  2.36e+08 particle-steps/s
+N=   8000  N=  8000 L= 33 n= 10000 R= 16      4.49 s  2.85e+08 particle-steps/s
+N=  16000  N= 16000 L= 33 n= 10000 R= 16     10.07 s  2.54e+08 particle-steps/s
+N=  32000  N= 32000 L= 33 n= 10000 R= 16     20.38 s  2.51e+08 particle-steps/s
+N=  64000  N= 64000 L= 33 n= 10000 R= 16     43.18 s  2.37e+08 particle-steps/s
+N= 128000  N=128000 L= 33 n= 10000 R= 16     88.00 s  2.33e+08 particle-steps/s
+L=      2  N=  8000 L=  2 n= 10000 R= 16      1.17 s  1.09e+09 particle-steps/s
+L=      9  N=  8000 L=  9 n= 10000 R= 16      2.24 s  5.72e+08 particle-steps/s
+L=     33  N=  8000 L= 33 n= 10000 R= 16      4.61 s  2.77e+08 particle-steps/s
+L=     64  N=  8000 L= 64 n= 10000 R= 16      8.99 s  1.42e+08 particle-steps/s
+L=    128  N=  8000 L=128 n= 10000 R= 16     17.94 s  7.14e+07 particle-steps/s
+L=    256  N=  8000 L=256 n= 10000 R= 16     41.22 s  3.11e+07 particle-steps/s
+n=   1000  N=  8000 L= 33 n=  1000 R= 16      0.48 s  2.69e+08 particle-steps/s
+n=   2500  N=  8000 L= 33 n=  2500 R= 16      1.22 s  2.63e+08 particle-steps/s
+n=   5000  N=  8000 L= 33 n=  5000 R= 16      2.47 s  2.59e+08 particle-steps/s
+n=  10000  N=  8000 L= 33 n= 10000 R= 16      4.54 s  2.82e+08 particle-steps/s
+n=  20000  N=  8000 L= 33 n= 20000 R= 16      8.97 s  2.85e+08 particle-steps/s
+R=      1  N=  8000 L= 33 n= 10000 R=  1      4.48 s  1.79e+07 particle-steps/s
+R=      2  N=  8000 L= 33 n= 10000 R=  2      4.50 s  3.56e+07 particle-steps/s
+R=      4  N=  8000 L= 33 n= 10000 R=  4      4.54 s  7.05e+07 particle-steps/s
+R=      8  N=  8000 L= 33 n= 10000 R=  8      4.52 s  1.42e+08 particle-steps/s
+R=     16  N=  8000 L= 33 n= 10000 R= 16      4.52 s  2.83e+08 particle-steps/s
+R=     32  N=  8000 L= 33 n= 10000 R= 32      4.54 s  5.64e+08 particle-steps/s
+R=     64  N=  8000 L= 33 n= 10000 R= 64      6.18 s  8.29e+08 particle-steps/s
+max_batch 2097
+64 6.62 7.74e+08
+128 14.35 7.14e+08
+256 31.4 6.52e+08

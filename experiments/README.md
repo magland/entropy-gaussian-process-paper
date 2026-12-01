@@ -174,3 +174,54 @@ results file rather than repeating the whole sweep, e.g.
 ```bash
 python compressors.py --methods lz4-12 --deltas 0.25 -o results/compressors_lz4.json
 ```
+
+## Added in the revision
+
+### Section 2 and Section 6 — failure of the classical formula
+
+```bash
+python classical_failure.py   # Table 1, and the lowpass stopband relative to Delta^2/12
+```
+
+Reads the estimates from `results/family_curves*.json`; writes `results/classical_failure.md`.
+
+### Sections 3.2 and 5.2 — the lattice error (`lattice/`)
+
+```bash
+cd lattice
+python lattice_bound_1d.py > results/lattice_bound_1d.txt   # scalar Poisson bounds (Section 3.2)
+python lattice_split.py --check-white                         # dithered filter vs exact white-noise rate
+python lattice_split.py --engine gpu --out results/lattice_split.json <points>   # see the docstring
+```
+
+`lattice_split.py` estimates the rate of the subtractively dithered quantizer
+with the particle filter on cells shifted by the known dither, at the particle
+count, length and replicates of the Section 5.2 point, and splits the error of
+the approximation into the lattice error and the Gaussian term (28 points in
+`results/lattice_split*.json`). `dither_pf.py`, `pf_cells_gpu.py` and
+`pf_cells.wgsl` are copies of the `egp` filter that take lower cell edges
+instead of symbols.
+
+### Section 3.6 — sensitivity to the spectral estimate
+
+```bash
+python welch_sensitivity.py   # several minutes; writes results/welch_sensitivity.json
+```
+
+### Section 5.1 — running time
+
+```bash
+python timing.py --engine gpu --out results/timing_gpu_<host>.json
+python timing.py --paper-runs   # total and range of the Section 5.2 running times
+```
+
+### Section 5.4 — an electrophysiology recording (`ephys/`)
+
+```bash
+cd ephys
+python fetch.py                      # streams 120 s of 64 channels from DANDI 001290 into data/ (460 MB)
+FAST=1 python analyze.py $(seq 128 191)    # raw AP band: Gaussian-model rate, predictive coder, FLAC, LPC+ANS
+FAST=1 python filtered.py $(seq 128 191)   # band-pass 300-6000 Hz, rounded at the original step
+```
+
+`FAST=1` restricts the codecs to FLAC and ANS. Results are written to `ephys/results/`; `data/` is not tracked.
