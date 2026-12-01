@@ -82,8 +82,8 @@ The paper is organized as follows. Section 2 reviews the classical high-resoluti
 \section{The classical high-resolution formula and its failure}\label{the-classical-high-resolution-formula-and-its-failure}
 
 For small \(\Delta\), the classical approach assumes that the density \(f\) of \(X_1^n\) is approximately constant over each quantization cell \cite{GrayNeuhoff1998}, so that
-\[P(Y_1^n = y) = \int_{\prod_t \mathcal C_{y_t}} f(x)\,dx \;\approx\; \Delta^n f(\Delta y).\]
-Substituting into the entropy sum and recognizing a Riemann sum with spacing \(\Delta\) \cite[Ch.~8]{CoverThomas2006},
+\[P(Y_1^n = y) = \int_{\prod_t \mathcal C_{y_t}} f(x)\,dx \;\approx\; \Delta^n f(\Delta y),\]
+where \(y_t\) is the \(t\)-th component of \(y \in \mathbb Z^n\) and \(\mathcal C_{y_t}\) is the corresponding cell defined in Section 1. Substituting into the entropy sum and recognizing a Riemann sum with spacing \(\Delta\) \cite[Ch.~8]{CoverThomas2006},
 \[H(Y_1,\dots,Y_n) \;\approx\; -\sum_{y\in\mathbb Z^n}\Delta^n f(\Delta y)\,\log_2 f(\Delta y) - n\log_2\Delta \;\approx\; h(X_1^n) - n\log_2\Delta,\]
 where \(h\) denotes differential entropy in bits. Since \(X\) is exactly Gaussian, the Kolmogorov--Szegő formula gives its differential entropy rate directly, and dividing by \(n\) and letting \(n\to\infty\) we obtain
 
@@ -236,6 +236,8 @@ For strongly smoothing processes the particle cloud can lose track of the state 
 \section{Numerical experiments}\label{numerical-experiments}
 
 This section reports numerical experiments over a range of process families (white noise, the first difference, moving averages, AR(1), Gaussian smoothing, and lowpass filtering) and quantization steps. Section 5.1 studies the convergence of the particle-filter estimator in its two parameters and establishes how they should be chosen. Section 5.2 then compares the analytical approximation of Section 3 against the resulting estimates across the process families, and, within the validated range, surveys the dependence of the entropy rate on the process and quantization parameters. Finally, Section 5.3 compares practical lossless coders against the estimated rate.
+
+\paragraph{Use of generative AI.} This study was carried out with the assistance of Claude Opus (Anthropic; several versions), used through Claude Code. The model wrote most of the code described in Appendix D from the author's specifications. It also wrote and ran the experiment scripts, generated the figures and tables from the results files, and worked through individual steps of the derivations under the author's direction. The author reviewed the code and checked the derivations and results. The analytical approximation (Section 3) and the particle filter (Section 4) share no code, so each checks the other at every reported point. All code and results are openly available (see the Data Availability Statement). No figure was produced by a generative image model.
 
 \subsection{Convergence of the particle filter}\label{convergence-of-the-particle-filter}
 
@@ -407,7 +409,7 @@ The estimator also does more than measure the rate. At each step the filter repo
 Together the two methods make the entropy rate computable at any quantization scale, including the strongly filtered regime the classical formula cannot reach. The rate then serves as a reference: for a measured noise process, how many bits per sample it carries, and how close a given lossless coder comes to that limit.
 
 \vspace{6pt}
-\noindent\textbf{Author Contributions:} J.M. conceived the study, developed the methods and software, performed the experiments, and wrote the manuscript. The author has read and agreed to the published version of the manuscript.
+\noindent\textbf{Author Contributions:} J.M. conceived the study, developed the methods and software, performed the experiments, and wrote the manuscript, with the assistance of a generative AI model as described in Section 5 and the Acknowledgments. The author has read and agreed to the published version of the manuscript.
 
 \medskip
 \noindent\textbf{Funding:} This research received no external funding.
@@ -416,7 +418,7 @@ Together the two methods make the entropy rate computable at any quantization sc
 \noindent\textbf{Data Availability Statement:} The code and the numerical results supporting the findings of this study, including the scripts that regenerate every figure and table from those results, are openly available on Zenodo at \url{https://doi.org/10.5281/zenodo.23598896} (version 1.0.0) and are maintained at \url{https://github.com/magland/entropy-gaussian-process-paper}.
 
 \medskip
-\noindent\textbf{Acknowledgments:} The Flatiron Institute is a division of the Simons Foundation. During the preparation of this manuscript and study, the author used Claude Opus (Anthropic; several model versions) for the purposes of developing the software, designing and running the numerical experiments, producing the figures and tables, and drafting and revising the text. The author has reviewed and edited the output and takes full responsibility for the content of this publication.
+\noindent\textbf{Acknowledgments:} The Flatiron Institute is a division of the Simons Foundation. During the preparation of this study and manuscript, the author used Claude Opus (Anthropic; several versions), through Claude Code, for writing the software, writing and running the numerical experiments, producing the figures and tables, working through steps of the derivations, and assisting the author in drafting and revising the text throughout the manuscript; details are given in Section 5. The author has reviewed and edited the output, checked the final manuscript line by line, and takes full responsibility for the content of this publication.
 
 \medskip
 \noindent\textbf{Conflicts of Interest:} The author declares no conflicts of interest.
@@ -458,8 +460,6 @@ The first is a standalone Python package implementing the full pipeline: process
 The second is a WebGPU compute shader. The filter is implemented as a single WGSL kernel, with one workgroup per replicate and particles vectorized within it. The same shader source is executed both from Python (via WebGPU bindings) and natively in the browser. Because WebGPU lacks double precision, the log-space normal CDF and its inverse were rebuilt in single precision; the per-step increments are accumulated in double precision on the host, where the collapse diagnostic is applied unchanged.
 
 The third is an interactive web application: the user adjusts the process (filter) and the quantizer, and the estimated rate, the analytical approximation, and real codec performance are reported in response.
-
-All three implementations, the experiment scripts, and the text of the paper were developed with the assistance of a generative AI model, Claude Opus (Anthropic; several model versions), which was used in writing the software, in designing and running the numerical experiments, in producing the figures and tables, and in drafting and revising the manuscript. The author directed this work and reviewed its output.
 
 \begin{thebibliography}{99}
 

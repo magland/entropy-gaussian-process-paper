@@ -27,6 +27,9 @@ FAMILY_INFO = {
 }
 PROCESS_LABEL = {"white": "white noise", "diff": "first difference"}
 
+#: Separates the groups of rows that share a parameter value.
+GROUP_RULE = "\\midrule\\noalign{}"
+
 
 def fmt_value(v: float) -> str:
     return f"{v:g}"
@@ -90,9 +93,15 @@ def latex_table(number: int, heading: str, col0: str, rows: list[dict], note: st
         f"\\caption{{{heading} {note}}}\\label{{tab:family{number}}}\\\\",
         "\\endlastfoot",
     ]
+    previous = None
     for row in rows:
+        first = row["value"] != previous
+        if first and previous is not None:
+            lines.append(GROUP_RULE)
+        previous = row["value"]
+        label = fmt_value(row["value"]) if first else ""
         lines.append(
-            f"{fmt_value(row['value'])} & {fmt_delta(row['delta'])} & {row['N']} & "
+            f"{label} & {fmt_delta(row['delta'])} & {row['N']} & "
             f"{row['n']} & {row['r']} & "
             f"{estimate_cell(row, latex=True)} & {row['approx']:.4f} & {error_cell(row)} \\\\"
         )
@@ -167,12 +176,18 @@ def main() -> None:
             "| process | delta/sigma | N | n | r | estimate (bits/sample) | approximation | error (mb) |",
             "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         ]
+        previous = None
         for row in delta_rows:
             common = (
                 f"{fmt_delta(row['delta'])} & {row['N']} & {row['n']} & {row['r']} & "
                 f"{estimate_cell(row, latex=True)} & {row['approx']:.4f} & {error_cell(row)}"
             )
-            lines.append(f"{row['value_label']} & {common} \\\\")
+            first = row["value_label"] != previous
+            if first and previous is not None:
+                lines.append(GROUP_RULE)
+            previous = row["value_label"]
+            label = row["value_label"] if first else ""
+            lines.append(f"{label} & {common} \\\\")
             md.append(
                 f"| {row['value_label']} | {fmt_delta(row['delta'])} | {row['N']} | "
                 f"{row['n']} | {row['r']} | "
