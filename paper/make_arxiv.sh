@@ -10,7 +10,7 @@ trap 'rm -rf "$stage"' EXIT
 
 mkdir -p "$stage/figures"
 cp paper.tex compressors_table.tex family_curves_tables.tex "$stage/"
-cp figures/*.png "$stage/figures/"
+cp figures/*.pdf "$stage/figures/"
 
 (
     cd "$stage"

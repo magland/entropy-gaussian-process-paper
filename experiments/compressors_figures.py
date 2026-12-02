@@ -105,7 +105,9 @@ plt.rcParams.update(
         "grid.color": GRID,
         "grid.linewidth": 0.6,
         "legend.frameon": False,
-        "savefig.dpi": 300,
+        "savefig.dpi": 600,
+        "pdf.fonttype": 42,  # TrueType rather than Type 3 fonts in the PDFs
+        "ps.fonttype": 42,
         "figure.facecolor": "white",
         "axes.facecolor": "white",
     }

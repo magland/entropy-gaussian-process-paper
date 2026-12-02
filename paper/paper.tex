@@ -128,9 +128,9 @@ The error is thus a sum of Fourier coefficients of \(F\) evaluated at the nonzer
 For a single sample (the case of white noise) this yields explicit bounds. Since
 \[|\hat F(\xi)| \le |\xi|^{-2m}\int|F^{(2m)}|\]
 and
-\[\sum_{k\ne0}(2\pi k)^{-2m} = |B_{2m}|/(2m)!\], where \(B_{2m}\) are the Bernoulli numbers,
+\[\sum_{k\ne0}(2\pi k)^{-2m} = |B_{2m}|/(2m)!\] where \(B_{2m}\) are the Bernoulli numbers,
 \[|\varepsilon_{\mathrm{lat}}^{(1)}| \;\le\; \frac{|B_{2m}|\,\Delta^{2m}}{(2m)!}\int_{-\infty}^{\infty}\big|F^{(2m)}(u)\big|\,du, \qquad m = 1, 2, \dots\]
-For \(X \sim \mathcal N(0,\sigma^2)\) the best of these bounds for \(m \le 4\) is \(0.27\) millibits at \(\Delta = \sigma\) and \(26\) millibits at \(\Delta = 2\sigma\), against exact values of \(6\times10^{-6}\) and \(13\) millibits, so the bounds are valid but loose. They do not extend usefully to correlated processes. In \(n\) dimensions the corresponding lattice sum converges only for \(2m > n\), so the constant grows with \(n\); moreover, along the narrowest direction of a strongly filtered process the density of \(X_1^n + U_1^n\) approaches that of the uniform dither, whose derivatives are large. A bound on the per-sample lattice error for general \(S\) remains open, but it is measured in Section 5.2.
+For \(X \sim \mathcal N(0,\sigma^2)\) the best of these bounds for \(m \le 4\) is \(0.27\) millibits at \(\Delta = \sigma\) and \(26\) millibits at \(\Delta = 2\sigma\), against exact values of \(6\times10^{-6}\) and \(13\) millibits, so the bounds are valid but loose. They do not extend usefully to correlated processes. In \(n\) dimensions the corresponding lattice sum converges only for \(2m > n\), so the constant grows with \(n\); moreover, along the narrowest direction of a strongly filtered process the density of \(X_1^n + U_1^n\) approaches that of the uniform dither, whose derivatives are large. A bound on the per-sample lattice error for general \(S\) remains open, but this is measured in Section 5.2.
 
 \subsection{The spectrum of the dithered process and the Kolmogorov--Szegő step}\label{the-spectrum-of-the-dithered-process-and-the-kolmogorovszegux151-step}
 
@@ -245,7 +245,7 @@ Figure 1 shows the paired excess of the estimate at particle count \(N\) over th
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.7\linewidth]{figures/fig_convergence_particles.png}
+\includegraphics[width=0.7\linewidth]{figures/fig_convergence_particles.pdf}
 \caption{Convergence in the particle count $N$: the paired excess of the estimate at $N$ over the estimate at $N = 128000$ on the same observed sequences, at $n = 20000$ with 32 replicates and $\Delta = 0.25\sigma$. Each curve is drawn up to the last $N$ at which the excess is resolved (mean above two standard errors). The dashed guide is proportional to $1/N$; note that the moving-average curves are visibly shallower. Since the reference carries a residual bias of its own, the rightmost points understate the true bias by about 12 percent.}
 \label{fig:1}
 \end{figure}
@@ -256,7 +256,7 @@ Figure 2 shows the corresponding sweep over the sequence length at fixed \(N\). 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.7\linewidth]{figures/fig_convergence_length.png}
+\includegraphics[width=0.7\linewidth]{figures/fig_convergence_length.pdf}
 \caption{Convergence in the sequence length $n$: the standard deviation across replicates at fixed particle count ($N = 4000$; $16000$ for the moving averages of widths 32 and 64), with $\Delta = 0.25\sigma$. Error bars are the standard error of the standard deviation (32 replicates; 16 for the two widest moving averages). The dashed guide is proportional to $1/\sqrt{n}$.}
 \label{fig:2}
 \end{figure}
@@ -265,7 +265,7 @@ For the two strongly smoothing processes the picture changes qualitatively. Figu
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_convergence_collapse.png}
+\includegraphics[width=\linewidth]{figures/fig_convergence_collapse.pdf}
 \caption{Behavior of the collapse diagnostic in the fine-quantization regime, for (a) the lowpass process at $\Delta = 0.25\sigma$ and (b) the Gaussian kernel with $\tau = 1.5$ at $\Delta = 0.5\sigma$, at $n = 30000$ with eight replicates. Shown are the fraction of steps flagged as lost-lock by the diagnostic of Appendix B and the mean effective sample size as a fraction of $N$. Note that the ESS is highest in the collapsed regime.}
 \label{fig:3}
 \end{figure}
@@ -308,28 +308,28 @@ The approximation of Section 3 was compared against the particle-filter estimate
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_family_ma.png}
+\includegraphics[width=\linewidth]{figures/fig_family_ma.pdf}
 \caption{The moving average of width $w$ ($\sigma = 1$). (a) The entropy rate: the analytical approximation on a dense grid of widths (curves) at four quantization steps, with the particle-filter estimates overlaid (open circles; error bars are smaller than the markers). (b) The error of the approximation (approximation minus estimate, in millibits per sample) at the measured points, $\pm$ one standard error. The vertical scale of panel (b) differs from one family to the next.}
 \label{fig:4}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_family_ar1.png}
+\includegraphics[width=\linewidth]{figures/fig_family_ar1.pdf}
 \caption{The AR(1) process with correlation $\rho$, truncated to 64 taps, in the format of Figure 4.}
 \label{fig:5}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_family_gaussian.png}
+\includegraphics[width=\linewidth]{figures/fig_family_gaussian.pdf}
 \caption{The Gaussian kernel of width $\tau$, with $2\lceil 4\tau\rceil + 1$ taps, in the format of Figure 4.}
 \label{fig:6}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_family_lowpass.png}
+\includegraphics[width=\linewidth]{figures/fig_family_lowpass.pdf}
 \caption{The windowed-sinc lowpass filter with 33 taps, as a function of the cutoff frequency, in the format of Figure 4.}
 \label{fig:7}
 \end{figure}
@@ -346,7 +346,7 @@ Figure 8 carries the comparison for white noise and the first difference out to 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_family_whitediff.png}
+\includegraphics[width=\linewidth]{figures/fig_family_whitediff.pdf}
 \caption{White noise and the first difference $[1, -1]$ as functions of the quantization step. (a) The entropy rate: the analytical approximation (curves) with the particle-filter estimates overlaid (open circles); for white noise the likelihood is computed exactly rather than filtered. (b) The error of the approximation at the measured points, $\pm$ one standard error. The rightmost points show the coarse-quantization failure of the approximation.}
 \label{fig:8}
 \end{figure}
@@ -365,7 +365,7 @@ Each configuration compresses five independent realizations of length \(n = 10^6
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_compressors.png}
+\includegraphics[width=\linewidth]{figures/fig_compressors.pdf}
 \caption{Practical coders against the entropy rate (dashed), for (a) the MA(8) process, (b) the AR(1) process, and (c) the lowpass process, as a function of the quantization step. The shaded band spans the five general-purpose compressors on the raw stream. Each point is the mean over five realizations of length $n = 10^6$. For the three coders drawn individually the spread across realizations is at most 0.06 bits per sample; the general-purpose compressors vary more, by up to 0.17 bits, which the edges of the band inherit.}
 \label{fig:9}
 \end{figure}
@@ -379,7 +379,7 @@ Each configuration compresses five independent realizations of length \(n = 10^6
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_compressor_panel.png}
+\includegraphics[width=\linewidth]{figures/fig_compressor_panel.pdf}
 \caption{Overhead above the entropy rate for every coder and every family, at (a) $\Delta = \sigma/4$ and (b) $\Delta = \sigma$, on a logarithmic scale. Each marker is one family; the gray bar spans the seven. Shading darkens as the family becomes more compressible at a fixed step, that is, as its entropy rate falls.}
 \label{fig:10}
 \end{figure}
