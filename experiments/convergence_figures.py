@@ -152,7 +152,7 @@ def fig_particles() -> None:
     filter noise.
     """
     grouped = {k: v for k, v in _by_process(_load_runs("particles")).items() if k in SERIES_ORDER}
-    fig, ax = plt.subplots(figsize=(4.6, 3.4))
+    fig, ax = plt.subplots(figsize=(4.6, 3.4))  # plus the legend to the right
 
     ticks: set[float] = set()
     for name, runs in grouped.items():
@@ -192,17 +192,16 @@ def fig_particles() -> None:
     guide_x = np.array([ticks[0], ticks[3]])
     guide_y = 0.5 * anchor * guide_x[0] / guide_x
     ax.plot(guide_x, guide_y, color=MUTED, linewidth=1.0, linestyle="--")
-    ax.annotate(
-        "$\\propto 1/N$", (guide_x[1], guide_y[1]),
-        textcoords="offset points", xytext=(4, -2), color=INK2, fontsize=8,
+    ax.annotate(  # below the start of the guide, clear of the line and the data
+        "$\\propto 1/N$", (guide_x[0], guide_y[0]),
+        textcoords="offset points", xytext=(-6, -32), color=INK2, fontsize=8,
     )
 
     _log_x(ax, ticks)
     ax.set_yscale("log")
     _style(ax, "particles $N$", "excess over largest $N$ (bits)")
-    legend = ax.legend(
-        loc="upper right", handlelength=1.6, fontsize=7.5, labelspacing=0.35,
-        frameon=True, framealpha=0.9, edgecolor="none", facecolor="white",
+    legend = ax.legend(  # outside the axes, so that it hides no data
+        loc="upper left", bbox_to_anchor=(1.02, 1.0), handlelength=1.6, fontsize=7.5, labelspacing=0.35,
     )
     legend.set_zorder(10)
     fig.tight_layout()
@@ -212,7 +211,7 @@ def fig_particles() -> None:
 def fig_length() -> None:
     """Replicate standard deviation against the sequence length, log-log."""
     grouped = {k: v for k, v in _by_process(_load_runs("length")).items() if k in SERIES_ORDER}
-    fig, ax = plt.subplots(figsize=(4.6, 3.4))
+    fig, ax = plt.subplots(figsize=(4.6, 3.4))  # plus the legend to the right
 
     ticks: set[float] = set()
     for name, runs in grouped.items():
@@ -241,9 +240,8 @@ def fig_length() -> None:
     _log_x(ax, ticks)
     ax.set_yscale("log")
     _style(ax, "sequence length $n$", "replicate std. dev. (bits)")
-    legend = ax.legend(
-        loc="upper right", handlelength=1.6, fontsize=7.5, labelspacing=0.35,
-        frameon=True, framealpha=0.9, edgecolor="none", facecolor="white",
+    legend = ax.legend(  # outside the axes, so that it hides no data
+        loc="upper left", bbox_to_anchor=(1.02, 1.0), handlelength=1.6, fontsize=7.5, labelspacing=0.35,
     )
     legend.set_zorder(10)
     fig.tight_layout()
@@ -268,7 +266,6 @@ def fig_collapse() -> None:
             grid, lost, color="#2a78d6", marker="o", markersize=4.5, linewidth=1.8,
             label="lost-lock steps (% of steps)",
         )
-        ax.legend(loc="lower left", handlelength=1.6, fontsize=8)
         _log_x(ax, grid)
         ax.set_ylim(-3, 103)
         delta_h0 = runs[0]["result"]["delta"] / runs[0]["result"]["h0"]
@@ -277,7 +274,10 @@ def fig_collapse() -> None:
             f"({panel}) {SERIES_NAME.get(name, name)}, $\\Delta/h_0 = {delta_h0:.1f}$",
             loc="left",
         )
-    fig.tight_layout()
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=2, handlelength=1.6, fontsize=8,
+               bbox_to_anchor=(0.5, 1.0))  # above the panels, so that it hides no data
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
     _save(fig, "fig_convergence_collapse")
 
 
