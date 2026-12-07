@@ -45,7 +45,7 @@
 \maketitle
 
 \begin{abstract}
-The entropy rate of a uniformly quantized stationary Gaussian process is the limit on how far the quantized signal can be compressed without loss. It has no closed form, and the classical high-resolution formula fails when the spectral density is small on part of the band, as it is after routine smoothing or filtering. Here we present two ways to compute it. The first is an analytical approximation, the known bound on the rate of a subtractively dithered quantizer, applied here to plain rounding. The second is a particle-filter estimate of the exact rate in the undithered case. For quantization steps up to the signal standard deviation, the two agree to within a few millibits per sample in most cases, including processes on which the classical formula fails. At a step of a quarter of the standard deviation, linear predictive coding comes within 2 to 4 percent of the rate, while general-purpose compressors remain 12 to 89 percent above it.
+The entropy rate of a uniformly quantized stationary Gaussian process is the limit on how far the quantized signal can be compressed without loss. It has no closed form, and the classical high-resolution formula fails when the spectral density is small on part of the band, as it is after routine smoothing or filtering. Here we present two ways to compute it. The first is based on a known bound on the rate of a subtractively dithered quantizer. Here it is applied to plain rounding. The second is a particle-filter estimate of the exact rate. For quantization steps up to the signal standard deviation, the two agree to within a few millibits per sample in most cases, including processes on which the classical formula fails. At a step of a quarter of the standard deviation, linear predictive coding comes within 2 to 4 percent of the approximated rate, while general-purpose compressors remain 12 to 89 percent above it.
 
 \medskip
 \noindent\textbf{Keywords:} entropy rate; quantization; stationary Gaussian process; Kolmogorov--Szegő formula; particle filter; lossless compression
@@ -95,7 +95,7 @@ Note, however, that the classical formula errs in only one direction. Since \(Y_
 \[h(X_1^n \mid Y_1^n) \le n\log_2\Delta.\]
 Since \(Y_1^n\) is a function of\(X_1^n\),
 \[H(Y_1^n) = I(X_1^n; Y_1^n) = h(X_1^n) - h(X_1^n \mid Y_1^n) \ge h(X_1^n) - n\log_2\Delta.\]
-Thus \(\bar H_{\mathrm{classical}}\) is a rigorous lower bound on \(\bar H\), accurate when the quantization is fine relative to the whole spectrum and uninformative, and possibly negative when it is not.
+Thus \(\bar H_{\mathrm{classical}}\) is a rigorous lower bound on \(\bar H\), accurate when the quantization is fine relative to the whole spectrum and uninformative, but possibly negative when it is not.
 
 As noted in the introduction, spectra of this kind arise readily in practice. Any linear operation that strongly attenuates part of the spectrum, including Gaussian smoothing, lowpass, highpass, and bandpass filtering, and even a simple moving average, drives \(S\) toward zero on a set of frequencies and puts the classical formula out of reach.
 
@@ -130,7 +130,7 @@ For a single sample (the case of white noise) this yields explicit bounds. Since
 and
 \[\sum_{k\ne0}(2\pi k)^{-2m} = |B_{2m}|/(2m)!\] where \(B_{2m}\) are the Bernoulli numbers,
 \[|\varepsilon_{\mathrm{lat}}^{(1)}| \;\le\; \frac{|B_{2m}|\,\Delta^{2m}}{(2m)!}\int_{-\infty}^{\infty}\big|F^{(2m)}(u)\big|\,du, \qquad m = 1, 2, \dots\]
-For \(X \sim \mathcal N(0,\sigma^2)\) the best of these bounds for \(m \le 4\) is \(0.27\) millibits at \(\Delta = \sigma\) and \(26\) millibits at \(\Delta = 2\sigma\), against exact values of \(6\times10^{-6}\) and \(13\) millibits, so the bounds are valid but loose. They do not extend usefully to correlated processes. In \(n\) dimensions the corresponding lattice sum converges only for \(2m > n\), so the constant grows with \(n\); moreover, along the narrowest direction of a strongly filtered process the density of \(X_1^n + U_1^n\) approaches that of the uniform dither, whose derivatives are large. A bound on the per-sample lattice error for general \(S\) remains open, but this is measured in Section 5.2.
+For \(X \sim \mathcal N(0,\sigma^2)\) the best of these bounds for \(m \le 4\) is \(0.27\) millibits at \(\Delta = \sigma\) and \(26\) millibits at \(\Delta = 2\sigma\), against exact values of \(6\times10^{-6}\) and \(13\) millibits, so the bounds are valid but loose. Unfortunately, this argument does not extend usefully to correlated processes. In \(n\) dimensions the corresponding lattice sum converges only for \(2m > n\), so the constant grows with \(n\); moreover, along the narrowest direction of a strongly filtered process the density of \(X_1^n + U_1^n\) approaches that of the uniform dither, whose derivatives are large. A bound on the per-sample lattice error for general \(S\) remains open, but measurements in Section 5.2 suggest that it is small in practice.
 
 \subsection{The spectrum of the dithered process and the Kolmogorov--Szegő step}\label{the-spectrum-of-the-dithered-process-and-the-kolmogorovszegux151-step}
 
@@ -146,7 +146,7 @@ Combining these steps, we divide \(H(Y_1^n) \approx h(X_1^n + U_1^n) - n\log_2\D
 \[\boxed{\;\bar H \;\approx\; \frac{1}{4\pi}\int_{-\pi}^{\pi}\log_2\frac{2\pi e\,\big(S(\omega)+\Delta^2/12\big)}{\Delta^2}\,d\omega.\;}\]
 This is the classical formula of Section 2 with \(S\) replaced by \(S + v\), and the replacement repairs the failure identified there. Since the spectrum is bounded below by \(v = \Delta^2/12\), the integrand saturates at \(\log_2(2\pi e\,v/\Delta^2) = \log_2(2\pi e/12)\) at frequencies where \(S \ll v\), rather than diverging.
 
-Since \(h(X_1^n+U_1^n) - n\log_2\Delta\) is exactly the entropy of the subtractively dithered quantizer \(\operatorname{round}((X_t+U_t)/\Delta)\) given its dither \cite{ZamirFeder1992}, the right-hand side is the known Gaussian upper bound on the rate of that quantizer \cite{ZamirFeder1996,SilvaDerpichOstergaard2011}. The approximation consists in applying it to the undithered quantizer, and the Riemann-sum step of Section 3.2 is where the two differ.
+Since \(h(X_1^n+U_1^n) - n\log_2\Delta\) is exactly the entropy of the subtractively dithered quantizer \(\operatorname{round}((X_t+U_t)/\Delta)\) given its dither \cite{ZamirFeder1992}, the right-hand side is the known Gaussian upper bound on the rate of that quantizer \cite{ZamirFeder1996,SilvaDerpichOstergaard2011}.
 
 Note that the formula also recovers the fine-quantization limit of Geiger and Koch \cite{GeigerKoch2019} described in Section 2: as \(\Delta \to 0\) the integrand grows like \(2\log_2(1/\Delta)\) at frequencies where \(S > 0\) and tends to the constant \(\log_2(2\pi e/12)\) where \(S = 0\), so that the right-hand side divided by \(\log_2(1/\Delta)\) converges to the information dimension rate. The approximation is thus finite in the situations where the classical formula fails, and its leading behavior there is correct.
 
