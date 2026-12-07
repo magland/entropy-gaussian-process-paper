@@ -219,8 +219,8 @@ $\tfrac12\log_2(2\pi e/12) = 0.2546$ bit floor plus a spectral
 signal-to-quantization-noise integral.  It costs milliseconds and agrees with
 the particle filter to a few thousandths of a bit on the cases tested, so it is
 the cheapest available check on an estimate.  Options: `--units {bits,nats}`,
-`--grid`, `--json` (which also carries the entropy-power lower bound, the
-classical fine-quantization value and the marginal bound).
+`--grid`, `--json` (which also carries the classical fine-quantization value
+and the marginal bound).
 
 ## compress
 

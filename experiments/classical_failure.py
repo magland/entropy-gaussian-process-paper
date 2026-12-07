@@ -1,4 +1,4 @@
-"""Failure of the classical formula (Table 1, Section 2) and the lowpass stopband (Section 6).
+"""The lowpass stopband relative to the quantization noise power (Section 6), and the failure of the classical formula (a table not in the paper).
 
 For seven processes from the families of Section 5.2 at delta = sigma/4, prints
 the fraction of the band on which S < delta^2/12, the classical formula
@@ -42,7 +42,7 @@ def main() -> None:
     panels = load_family_curves()
     v = DELTA**2 / 12
     lines = [
-        f"## Table 1: delta = sigma/{1 / DELTA:g}",
+        f"## Classical formula, approximation and estimate at delta = sigma/{1 / DELTA:g}",
         "",
         "| process | band with S < v | classical | approximation | estimate |",
         "| :--- | ---: | ---: | ---: | ---: |",

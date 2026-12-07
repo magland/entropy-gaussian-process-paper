@@ -53,8 +53,3 @@ def snr_integral(kernel, delta: float, n: int = 16384) -> float:
     _, spectrum = psd(h, n, midpoint=True)
     return 0.5 * float(np.mean(np.log2(1.0 + spectrum / (float(delta) ** 2 / 12.0))))
 
-
-def entropy_rate_lower_bound(kernel, delta: float) -> float:
-    """(1/2) log2(1 + 2 pi e sigma_inf^2 / Delta^2)."""
-    variance = innovation_variance(kernel)
-    return 0.5 * math.log2(1.0 + 2 * math.pi * math.e * variance / float(delta) ** 2)

@@ -249,7 +249,6 @@ def cmd_approx(args: argparse.Namespace) -> int:
     from .approx import (
         QUANTIZER_FLOOR,
         entropy_rate_approx,
-        entropy_rate_lower_bound,
         innovation_variance,
         snr_integral,
     )
@@ -260,7 +259,6 @@ def cmd_approx(args: argparse.Namespace) -> int:
 
     approx = entropy_rate_approx(spec.taps, delta, args.grid)
     spectral = snr_integral(spec.taps, delta, args.grid)
-    lower = entropy_rate_lower_bound(spec.taps, delta)
     variance = innovation_variance(spec.taps)
     classical = (
         0.5 * math.log2(2 * math.pi * math.e * variance) - math.log2(delta)
@@ -275,7 +273,6 @@ def cmd_approx(args: argparse.Namespace) -> int:
             "entropy_rate_approx": approx * scale,
             "quantizer_floor": QUANTIZER_FLOOR * scale,
             "spectral_term": spectral * scale,
-            "lower_bound": lower * scale,
             "classical": classical * scale if math.isfinite(classical) else None,
             "marginal_entropy": marginal * scale,
             "units": args.units,

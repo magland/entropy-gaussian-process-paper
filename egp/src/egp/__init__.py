@@ -19,7 +19,6 @@ Typical use::
 from .approx import (
     QUANTIZER_FLOOR,
     entropy_rate_approx,
-    entropy_rate_lower_bound,
     innovation_variance,
     psd,
     snr_integral,
@@ -71,7 +70,6 @@ __all__ = [
     "delta_transform",
     "empirical_entropy_bits",
     "entropy_rate_approx",
-    "entropy_rate_lower_bound",
     "flac_size",
     "innovation_variance",
     "lpc_inverse",

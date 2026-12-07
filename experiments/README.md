@@ -177,10 +177,10 @@ python compressors.py --methods lz4-12 --deltas 0.25 -o results/compressors_lz4.
 
 ## Added in the revision
 
-### Section 2 and Section 6 — failure of the classical formula
+### Section 6 — the lowpass stopband
 
 ```bash
-python classical_failure.py   # Table 1, and the lowpass stopband relative to Delta^2/12
+python classical_failure.py   # lowpass stopband relative to Delta^2/12 (Section 6), and a table of the classical formula's failure (not in the paper)
 ```
 
 Reads the estimates from `results/family_curves*.json`; writes `results/classical_failure.md`.

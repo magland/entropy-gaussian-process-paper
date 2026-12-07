@@ -1,4 +1,4 @@
-## Table 1: delta = sigma/4
+## Classical formula, approximation and estimate at delta = sigma/4
 
 | process | band with S < v | classical | approximation | estimate |
 | :--- | ---: | ---: | ---: | ---: |

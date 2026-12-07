@@ -244,14 +244,6 @@ def test_cli_estimate_reports_the_approximation(capsys):
     assert "approx" in out and "vs estimate" in out
 
 
-def test_lower_bound_is_below_the_approximation():
-    for delta in (0.1, 0.5, 2.0):
-        spec = egp.from_preset("ar1", rho=0.8, taps=32)
-        assert egp.entropy_rate_lower_bound(spec.taps, delta) <= egp.entropy_rate_approx(
-            spec.taps, delta
-        )
-
-
 def test_psd_grids_agree_away_from_nulls():
     spec = egp.from_preset("ar1", rho=0.7, taps=32)
     w_mid, s_mid = egp.psd(spec.taps, 256, midpoint=True)
